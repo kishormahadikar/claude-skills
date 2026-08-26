@@ -1,0 +1,3 @@
+# godlevelanalysis — run state
+.godlevel/
+docs/bugFixes/*.tmp.md

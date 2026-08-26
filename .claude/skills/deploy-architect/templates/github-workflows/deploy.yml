@@ -1,0 +1,298 @@
+name: Deploy Application
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to deploy'
+        required: true
+        type: choice
+        options:
+          - dev
+          - staging
+          - production
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  PROJECT_NAME: myapp
+
+jobs:
+  deploy:
+    name: Deploy to ${{ github.event.inputs.environment || 'dev' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Determine archetype
+        id: archetype
+        run: |
+          # Read archetype from classification file
+          if [ -f ".godlevel-deploy/classification.json" ]; then
+            ARCHETYPE=$(jq -r '.archetype' .godlevel-deploy/classification.json)
+            echo "archetype=$ARCHETYPE" >> $GITHUB_OUTPUT
+          else
+            echo "archetype=containerized-web-app" >> $GITHUB_OUTPUT
+          fi
+
+      # ========================================
+      # STATIC SITE DEPLOYMENT
+      # ========================================
+      - name: Setup Node.js (static site)
+        if: steps.archetype.outputs.archetype == 'static-site'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies (static site)
+        if: steps.archetype.outputs.archetype == 'static-site'
+        run: npm ci
+
+      - name: Build (static site)
+        if: steps.archetype.outputs.archetype == 'static-site'
+        run: npm run build
+
+      - name: Deploy to S3 (static site)
+        if: steps.archetype.outputs.archetype == 'static-site'
+        run: |
+          BUCKET_NAME=$(terraform output -raw s3_bucket_name)
+          aws s3 sync dist/ s3://$BUCKET_NAME/ --delete \
+            --cache-control "public, max-age=31536000" \
+            --exclude "index.html" \
+            --exclude "*.html"
+
+          aws s3 sync dist/ s3://$BUCKET_NAME/ \
+            --exclude "*" \
+            --include "*.html" \
+            --cache-control "public, max-age=3600"
+
+      - name: Invalidate CloudFront (static site)
+        if: steps.archetype.outputs.archetype == 'static-site'
+        run: |
+          DISTRIBUTION_ID=$(terraform output -raw cloudfront_distribution_id)
+          aws cloudfront create-invalidation \
+            --distribution-id $DISTRIBUTION_ID \
+            --paths "/*"
+
+      # ========================================
+      # SERVERLESS API DEPLOYMENT
+      # ========================================
+      - name: Setup Node.js (serverless)
+        if: steps.archetype.outputs.archetype == 'serverless-api'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies (serverless)
+        if: steps.archetype.outputs.archetype == 'serverless-api'
+        run: npm ci --production
+
+      - name: Package Lambda (serverless)
+        if: steps.archetype.outputs.archetype == 'serverless-api'
+        run: |
+          zip -r function.zip . -x "*.git*" "node_modules/aws-sdk/*" "tests/*"
+
+      - name: Deploy Lambda (serverless)
+        if: steps.archetype.outputs.archetype == 'serverless-api'
+        run: |
+          FUNCTION_NAME=$(terraform output -raw lambda_function_name)
+          aws lambda update-function-code \
+            --function-name $FUNCTION_NAME \
+            --zip-file fileb://function.zip \
+            --publish
+
+      - name: Wait for Lambda update (serverless)
+        if: steps.archetype.outputs.archetype == 'serverless-api'
+        run: |
+          FUNCTION_NAME=$(terraform output -raw lambda_function_name)
+          aws lambda wait function-updated \
+            --function-name $FUNCTION_NAME
+
+      # ========================================
+      # CONTAINERIZED WEB APP DEPLOYMENT
+      # ========================================
+      - name: Login to Amazon ECR (containerized)
+        if: steps.archetype.outputs.archetype == 'containerized-web-app'
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build Docker image (containerized)
+        if: steps.archetype.outputs.archetype == 'containerized-web-app'
+        id: build-image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          ECR_REPOSITORY=$(terraform output -raw ecr_repository_name)
+          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
+          docker tag $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG $ECR_REGISTRY/$ECR_REPOSITORY:latest
+          echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> $GITHUB_OUTPUT
+
+      - name: Push image to ECR (containerized)
+        if: steps.archetype.outputs.archetype == 'containerized-web-app'
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          ECR_REPOSITORY=$(terraform output -raw ecr_repository_name)
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
+
+      - name: Run database migrations (containerized)
+        if: steps.archetype.outputs.archetype == 'containerized-web-app'
+        run: |
+          ECS_CLUSTER=$(terraform output -raw ecs_cluster_name)
+          PRIVATE_SUBNETS=$(terraform output -json private_app_subnet_ids | jq -r 'join(",")')
+          APP_SG=$(terraform output -raw app_security_group_id)
+
+          # Run migration as one-off ECS task
+          aws ecs run-task \
+            --cluster $ECS_CLUSTER \
+            --task-definition ${{ env.PROJECT_NAME }}-migration \
+            --launch-type FARGATE \
+            --network-configuration "awsvpcConfiguration={subnets=[$PRIVATE_SUBNETS],securityGroups=[$APP_SG]}" \
+            --overrides '{"containerOverrides":[{"name":"app","command":["npm","run","migrate"]}]}'
+
+          sleep 30
+          echo "Migrations completed"
+
+      - name: Download current task definition (containerized)
+        if: steps.archetype.outputs.archetype == 'containerized-web-app'
+        run: |
+          aws ecs describe-task-definition \
+            --task-definition ${{ env.PROJECT_NAME }}-task \
+            --query taskDefinition > task-definition.json
+
+      - name: Update task definition (containerized)
+        if: steps.archetype.outputs.archetype == 'containerized-web-app'
+        id: task-def
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: task-definition.json
+          container-name: app
+          image: ${{ steps.build-image.outputs.image }}
+
+      - name: Deploy to ECS (containerized)
+        if: steps.archetype.outputs.archetype == 'containerized-web-app'
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v1
+        with:
+          task-definition: ${{ steps.task-def.outputs.task-definition }}
+          service: ${{ env.PROJECT_NAME }}-service
+          cluster: ${{ env.PROJECT_NAME }}-cluster
+          wait-for-service-stability: true
+
+      # ========================================
+      # VERIFICATION (ALL ARCHETYPES)
+      # ========================================
+      - name: Wait for deployment to stabilize
+        run: sleep 30
+
+      - name: Verify deployment
+        id: verify
+        run: |
+          # Get application URL based on archetype
+          if [ "${{ steps.archetype.outputs.archetype }}" == "static-site" ]; then
+            URL=$(terraform output -raw site_url)
+          elif [ "${{ steps.archetype.outputs.archetype }}" == "serverless-api" ]; then
+            URL=$(terraform output -raw api_gateway_endpoint)
+          elif [ "${{ steps.archetype.outputs.archetype }}" == "containerized-web-app" ]; then
+            ALB_DNS=$(terraform output -raw alb_dns_name)
+            URL="http://$ALB_DNS"
+          fi
+
+          # Health check
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" $URL/health || echo "000")
+
+          if [ "$HTTP_CODE" == "200" ]; then
+            echo "✅ Health check passed (HTTP $HTTP_CODE)"
+            echo "status=success" >> $GITHUB_OUTPUT
+          else
+            echo "❌ Health check failed (HTTP $HTTP_CODE)"
+            echo "status=failed" >> $GITHUB_OUTPUT
+            exit 1
+          fi
+
+      # ========================================
+      # ROLLBACK ON FAILURE
+      # ========================================
+      - name: Rollback on failure (containerized)
+        if: failure() && steps.archetype.outputs.archetype == 'containerized-web-app'
+        run: |
+          echo "Deployment failed, initiating rollback..."
+
+          ECS_CLUSTER=$(terraform output -raw ecs_cluster_name)
+          ECS_SERVICE=$(terraform output -raw ecs_service_name)
+
+          # Get previous task definition
+          PREV_TASK_DEF=$(aws ecs describe-services \
+            --cluster $ECS_CLUSTER \
+            --services $ECS_SERVICE \
+            --query 'services[0].deployments[1].taskDefinition' \
+            --output text)
+
+          if [ "$PREV_TASK_DEF" != "None" ]; then
+            echo "Rolling back to: $PREV_TASK_DEF"
+
+            aws ecs update-service \
+              --cluster $ECS_CLUSTER \
+              --service $ECS_SERVICE \
+              --task-definition $PREV_TASK_DEF \
+              --force-new-deployment
+
+            aws ecs wait services-stable \
+              --cluster $ECS_CLUSTER \
+              --services $ECS_SERVICE
+
+            echo "✅ Rollback complete"
+          else
+            echo "⚠️  No previous deployment found"
+          fi
+
+      - name: Rollback on failure (serverless)
+        if: failure() && steps.archetype.outputs.archetype == 'serverless-api'
+        run: |
+          echo "Deployment failed, rolling back Lambda..."
+
+          FUNCTION_NAME=$(terraform output -raw lambda_function_name)
+
+          # Get previous version
+          PREV_VERSION=$(aws lambda list-versions-by-function \
+            --function-name $FUNCTION_NAME \
+            --query 'Versions[-2].Version' \
+            --output text)
+
+          if [ "$PREV_VERSION" != "None" ]; then
+            aws lambda update-alias \
+              --function-name $FUNCTION_NAME \
+              --name live \
+              --function-version $PREV_VERSION
+
+            echo "✅ Rolled back to version $PREV_VERSION"
+          fi
+
+      # ========================================
+      # NOTIFICATION
+      # ========================================
+      - name: Notify deployment status
+        if: always()
+        run: |
+          if [ "${{ job.status }}" == "success" ]; then
+            echo "🚀 Deployment successful to ${{ github.event.inputs.environment || 'dev' }}"
+          else
+            echo "❌ Deployment failed"
+          fi

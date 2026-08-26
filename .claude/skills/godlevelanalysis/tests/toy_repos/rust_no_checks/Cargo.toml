@@ -1,0 +1,4 @@
+[package]
+name = "rust-no-checks"
+version = "0.0.0"
+edition = "2021"

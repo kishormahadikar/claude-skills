@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+venv/
+.venv
+env/
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+.npm
+dist/
+.next
+.nuxt
+.cache
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p8
+.aws/
+credentials
+
+# State/Temp
+.godlevel/
+*.tmp
+.tmp/
+temp/
+.claude/worktrees/
+
+# Test artifacts
+.coverage.*
+coverage/
+*.lcov
+
+# OS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+CLAUDE.md
+test-migration-sample
+reports

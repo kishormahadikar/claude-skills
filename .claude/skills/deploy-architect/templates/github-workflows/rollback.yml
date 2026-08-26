@@ -1,0 +1,183 @@
+name: Manual Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to rollback'
+        required: true
+        type: choice
+        options:
+          - dev
+          - staging
+          - production
+      task_definition_arn:
+        description: 'Task definition ARN to rollback to (leave empty for previous)'
+        required: false
+        type: string
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  PROJECT_NAME: myapp
+
+jobs:
+  rollback:
+    name: Rollback ${{ github.event.inputs.environment }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Determine archetype
+        id: archetype
+        run: |
+          if [ -f ".godlevel-deploy/classification.json" ]; then
+            ARCHETYPE=$(jq -r '.archetype' .godlevel-deploy/classification.json)
+            echo "archetype=$ARCHETYPE" >> $GITHUB_OUTPUT
+          else
+            echo "archetype=containerized-web-app" >> $GITHUB_OUTPUT
+          fi
+
+      # ========================================
+      # CONTAINERIZED WEB APP ROLLBACK
+      # ========================================
+      - name: Determine rollback target (containerized)
+        if: steps.archetype.outputs.archetype == 'containerized-web-app'
+        id: target-ecs
+        run: |
+          ECS_CLUSTER="${{ env.PROJECT_NAME }}-${{ github.event.inputs.environment }}-cluster"
+          ECS_SERVICE="${{ env.PROJECT_NAME }}-${{ github.event.inputs.environment }}-service"
+
+          if [ -z "${{ github.event.inputs.task_definition_arn }}" ]; then
+            # Get previous task definition
+            PREV_TASK_DEF=$(aws ecs describe-services \
+              --cluster $ECS_CLUSTER \
+              --services $ECS_SERVICE \
+              --query 'services[0].deployments[1].taskDefinition' \
+              --output text)
+
+            if [ "$PREV_TASK_DEF" == "None" ]; then
+              echo "❌ No previous deployment found"
+              exit 1
+            fi
+
+            echo "target=$PREV_TASK_DEF" >> $GITHUB_OUTPUT
+            echo "Rolling back to previous: $PREV_TASK_DEF"
+          else
+            echo "target=${{ github.event.inputs.task_definition_arn }}" >> $GITHUB_OUTPUT
+            echo "Rolling back to specified: ${{ github.event.inputs.task_definition_arn }}"
+          fi
+
+      - name: Execute rollback (containerized)
+        if: steps.archetype.outputs.archetype == 'containerized-web-app'
+        run: |
+          ECS_CLUSTER="${{ env.PROJECT_NAME }}-${{ github.event.inputs.environment }}-cluster"
+          ECS_SERVICE="${{ env.PROJECT_NAME }}-${{ github.event.inputs.environment }}-service"
+
+          aws ecs update-service \
+            --cluster $ECS_CLUSTER \
+            --service $ECS_SERVICE \
+            --task-definition ${{ steps.target-ecs.outputs.target }} \
+            --force-new-deployment
+
+      - name: Wait for rollback (containerized)
+        if: steps.archetype.outputs.archetype == 'containerized-web-app'
+        run: |
+          ECS_CLUSTER="${{ env.PROJECT_NAME }}-${{ github.event.inputs.environment }}-cluster"
+          ECS_SERVICE="${{ env.PROJECT_NAME }}-${{ github.event.inputs.environment }}-service"
+
+          aws ecs wait services-stable \
+            --cluster $ECS_CLUSTER \
+            --services $ECS_SERVICE
+
+      # ========================================
+      # SERVERLESS API ROLLBACK
+      # ========================================
+      - name: Rollback Lambda (serverless)
+        if: steps.archetype.outputs.archetype == 'serverless-api'
+        run: |
+          FUNCTION_NAME="${{ env.PROJECT_NAME }}-${{ github.event.inputs.environment }}-api"
+
+          # Get previous version
+          PREV_VERSION=$(aws lambda list-versions-by-function \
+            --function-name $FUNCTION_NAME \
+            --query 'Versions[-2].Version' \
+            --output text)
+
+          if [ "$PREV_VERSION" == "None" ]; then
+            echo "❌ No previous version found"
+            exit 1
+          fi
+
+          # Update alias to previous version
+          aws lambda update-alias \
+            --function-name $FUNCTION_NAME \
+            --name live \
+            --function-version $PREV_VERSION
+
+          echo "✅ Rolled back to version $PREV_VERSION"
+
+      # ========================================
+      # STATIC SITE ROLLBACK
+      # ========================================
+      - name: Rollback static site
+        if: steps.archetype.outputs.archetype == 'static-site'
+        run: |
+          echo "⚠️  Static site rollback requires restoring from S3 versioning"
+          echo "Manual steps:"
+          echo "1. Go to S3 console"
+          echo "2. Enable versioning if not already enabled"
+          echo "3. Restore previous version of files"
+          echo "4. Invalidate CloudFront cache"
+
+          # Invalidate CloudFront as a cleanup step
+          DISTRIBUTION_ID=$(terraform output -raw cloudfront_distribution_id)
+          aws cloudfront create-invalidation \
+            --distribution-id $DISTRIBUTION_ID \
+            --paths "/*"
+
+      # ========================================
+      # VERIFICATION
+      # ========================================
+      - name: Verify rollback
+        run: |
+          sleep 30
+
+          # Get application URL
+          if [ "${{ steps.archetype.outputs.archetype }}" == "static-site" ]; then
+            URL=$(terraform output -raw site_url)
+          elif [ "${{ steps.archetype.outputs.archetype }}" == "serverless-api" ]; then
+            URL=$(terraform output -raw api_gateway_endpoint)
+          elif [ "${{ steps.archetype.outputs.archetype }}" == "containerized-web-app" ]; then
+            ALB_DNS=$(terraform output -raw alb_dns_name)
+            URL="http://$ALB_DNS"
+          fi
+
+          # Health check
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" $URL/health || echo "000")
+
+          if [ "$HTTP_CODE" == "200" ]; then
+            echo "✅ Rollback successful, service healthy (HTTP $HTTP_CODE)"
+          else
+            echo "⚠️  Rollback complete but health check returned HTTP $HTTP_CODE"
+          fi
+
+      - name: Notify rollback status
+        if: always()
+        run: |
+          if [ "${{ job.status }}" == "success" ]; then
+            echo "✅ Rollback successful for ${{ github.event.inputs.environment }}"
+          else
+            echo "❌ Rollback failed"
+          fi

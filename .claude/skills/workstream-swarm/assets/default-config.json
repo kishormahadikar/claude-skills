@@ -1,0 +1,68 @@
+{
+  "swarm": {
+    "queenType": "auto",
+    "maxWorkers": 6,
+    "consensusAlgorithm": "byzantine",
+    "autoScale": true,
+    "topology": "star"
+  },
+  "pso": {
+    "inertia": 0.9,
+    "inertiaDecay": 0.95,
+    "minInertia": 0.4,
+    "cognitiveCoeff": 1.5,
+    "socialCoeff": 1.5,
+    "stagnationLimit": 2,
+    "convergenceThreshold": 0.05,
+    "prematureConvergenceThreshold": 0.80
+  },
+  "aco": {
+    "evaporationRate": 0.15,
+    "minPheromone": 0.1,
+    "initialPheromone": 1.0,
+    "pheromoneBias": 1.0,
+    "heuristicBias": 2.0
+  },
+  "fitness": {
+    "weights": {
+      "correctness": 0.35,
+      "completeness": 0.25,
+      "maintainability": 0.20,
+      "performance": 0.10,
+      "security": 0.10
+    },
+    "paretoThreshold": 0.05,
+    "minimumAcceptableScore": 80
+  },
+  "models": {
+    "queen": "opus",
+    "architect": "opus",
+    "researcher": "sonnet",
+    "coder": "sonnet",
+    "tester": "sonnet",
+    "reviewer": "sonnet",
+    "optimizer": "sonnet",
+    "migrator": "sonnet",
+    "integrator": "sonnet"
+  },
+  "spawnManifest": {
+    "validRoles": ["researcher", "coder", "tester", "reviewer", "optimizer", "migrator", "integrator"],
+    "fallbackToStaticTableOnInvalid": true,
+    "confirmUserIfWorkersExceedEstimateBy": 2
+  },
+  "memory": {
+    "enabled": true,
+    "constraintsFile": "memory/constraints.json",
+    "consensusFile": "memory/consensus.json",
+    "consensusTtlDays": 90,
+    "injectMaxConstraints": 8,
+    "injectMaxConsensus": 5,
+    "persistPheromoneAcrossRuns": false,
+    "persistArchiveAcrossRuns": false
+  },
+  "reporting": {
+    "milestoneUpdates": true,
+    "pheromoneDumpOnSynthesis": true,
+    "consensusRecords": true
+  }
+}
