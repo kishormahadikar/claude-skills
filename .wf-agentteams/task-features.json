@@ -1,8 +1,0 @@
-{
-  "num_subtasks": 54,
-  "avg_coupling": 0.02,
-  "max_coupling": 0.8,
-  "complexity_score": 60.8,
-  "parallelizability": 0.17,
-  "domain": "general"
-}
