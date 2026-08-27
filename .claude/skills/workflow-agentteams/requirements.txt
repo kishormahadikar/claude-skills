@@ -1,0 +1,11 @@
+# Python dependencies for workflow-agentteams skill
+
+# Graph algorithms for task clustering
+networkx>=3.0
+
+# Machine learning for pattern learning
+scikit-learn>=1.3
+joblib>=1.3
+
+# Date/time parsing
+python-dateutil>=2.8

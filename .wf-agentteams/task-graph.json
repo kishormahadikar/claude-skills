@@ -1,0 +1,375 @@
+{
+  "nodes": [
+    {
+      "id": "task_0",
+      "description": "Market research: EV ownership demographics, apartment charging pain points, willingness to pay, target geography identification",
+      "estimated_complexity": 45
+    },
+    {
+      "id": "task_1",
+      "description": "Competitive analysis: existing mobile charging services, traditional charging infrastructure, pricing benchmarks",
+      "estimated_complexity": 35
+    },
+    {
+      "id": "task_2",
+      "description": "Regulatory research: EV charging licensing requirements, mobile battery transport regulations, commercial vehicle permits",
+      "estimated_complexity": 55
+    },
+    {
+      "id": "task_3",
+      "description": "Battery technology assessment: capacity requirements, charging speed, battery types (LFP vs NMC), cost analysis, lifecycle",
+      "estimated_complexity": 65
+    },
+    {
+      "id": "task_4",
+      "description": "Vehicle selection analysis: Tempo/Tata Ace/Eeco load capacity, modification feasibility, cost comparison, maintenance considerations",
+      "estimated_complexity": 50
+    },
+    {
+      "id": "task_5",
+      "description": "Business model validation: unit economics, revenue streams (per-kWh, subscription, surge pricing), break-even analysis",
+      "estimated_complexity": 60
+    },
+    {
+      "id": "task_6",
+      "description": "Risk analysis document: technical risks (battery fire, vehicle breakdown), operational risks (demand fluctuation), regulatory risks, mitigation strategies",
+      "estimated_complexity": 55
+    },
+    {
+      "id": "task_7",
+      "description": "Company registration planning: entity type selection (Pvt Ltd, LLP), name registration, jurisdictional considerations",
+      "estimated_complexity": 40
+    },
+    {
+      "id": "task_8",
+      "description": "Legal structure setup: incorporation documents, board structure, equity distribution, shareholder agreement drafting",
+      "estimated_complexity": 65
+    },
+    {
+      "id": "task_9",
+      "description": "CA services setup: identify and onboard chartered accountant, setup accounting system (Tally/Zoho Books), tax registration (GST, TAN, PAN)",
+      "estimated_complexity": 45
+    },
+    {
+      "id": "task_10",
+      "description": "Insurance requirements mapping: commercial vehicle insurance, liability insurance, battery insurance, worker compensation, umbrella coverage",
+      "estimated_complexity": 50
+    },
+    {
+      "id": "task_11",
+      "description": "Licensing roadmap: RTO commercial permits, electrical contractor license, fire safety certificate, environmental clearances",
+      "estimated_complexity": 60
+    },
+    {
+      "id": "task_12",
+      "description": "Financial planning: 24-month cash flow projection, funding requirements, burn rate analysis, unit economics model",
+      "estimated_complexity": 70
+    },
+    {
+      "id": "task_13",
+      "description": "Pricing strategy: per-kWh pricing tiers, subscription models, dynamic pricing for demand/location, competitor price comparison",
+      "estimated_complexity": 55
+    },
+    {
+      "id": "task_14",
+      "description": "System architecture design: microservices vs monolith, cloud provider selection (AWS/Azure/GCP), scalability planning, database selection",
+      "estimated_complexity": 65
+    },
+    {
+      "id": "task_15",
+      "description": "Database schema design: users, vehicles, batteries, bookings, transactions, driver assignments, maintenance logs, analytics",
+      "estimated_complexity": 60
+    },
+    {
+      "id": "task_16",
+      "description": "API architecture design: RESTful endpoints, authentication (JWT/OAuth2), rate limiting, versioning strategy, webhook design",
+      "estimated_complexity": 60
+    },
+    {
+      "id": "task_17",
+      "description": "Customer mobile app UX/UI design: booking flow, real-time tracking, payment, history, push notifications, onboarding",
+      "estimated_complexity": 55
+    },
+    {
+      "id": "task_18",
+      "description": "Driver/operator mobile app UX/UI design: job acceptance, navigation, battery status monitoring, earnings tracking, shift management",
+      "estimated_complexity": 55
+    },
+    {
+      "id": "task_19",
+      "description": "Web platform design: admin dashboard, fleet management, analytics, customer management, financial reports, inventory tracking",
+      "estimated_complexity": 60
+    },
+    {
+      "id": "task_20",
+      "description": "Battery Management System (BMS) integration planning: IoT device selection, real-time monitoring, SOC/SOH tracking, safety cutoffs",
+      "estimated_complexity": 75
+    },
+    {
+      "id": "task_21",
+      "description": "Backend API development: user authentication, booking management, payment processing, driver assignment algorithm, notification service",
+      "estimated_complexity": 80
+    },
+    {
+      "id": "task_22",
+      "description": "Customer mobile app development (iOS + Android): React Native/Flutter implementation, booking, tracking, payment integration",
+      "estimated_complexity": 85
+    },
+    {
+      "id": "task_23",
+      "description": "Driver mobile app development (iOS + Android): job queue, navigation integration (Google Maps), battery monitoring interface, earnings module",
+      "estimated_complexity": 80
+    },
+    {
+      "id": "task_24",
+      "description": "Web platform development: React/Next.js admin dashboard, real-time fleet tracking (maps), analytics charts, CRUD operations",
+      "estimated_complexity": 85
+    },
+    {
+      "id": "task_25",
+      "description": "Payment gateway integration: Razorpay/PayU/Stripe integration, wallet system, refund handling, invoice generation",
+      "estimated_complexity": 65
+    },
+    {
+      "id": "task_26",
+      "description": "Booking system implementation: real-time availability, scheduling algorithm, cancellation logic, surge pricing engine",
+      "estimated_complexity": 70
+    },
+    {
+      "id": "task_27",
+      "description": "Real-time tracking system: GPS integration, WebSocket/Firebase for live updates, geofencing, ETA calculation",
+      "estimated_complexity": 75
+    },
+    {
+      "id": "task_28",
+      "description": "IoT integration: BMS device connection, real-time battery data streaming, alert system for anomalies, telemetry dashboard",
+      "estimated_complexity": 80
+    },
+    {
+      "id": "task_29",
+      "description": "Notification system: push notifications (Firebase), SMS (Twilio/MSG91), email (SendGrid), in-app notifications",
+      "estimated_complexity": 55
+    },
+    {
+      "id": "task_30",
+      "description": "Vehicle procurement plan: sourcing 5-10 vehicles, modification specifications, vendor identification, financing options",
+      "estimated_complexity": 60
+    },
+    {
+      "id": "task_31",
+      "description": "Battery procurement/leasing: supplier identification, capacity sizing (50-100 kWh per vehicle), leasing vs purchase analysis, warranty terms",
+      "estimated_complexity": 70
+    },
+    {
+      "id": "task_32",
+      "description": "Charging infrastructure partnerships: tie-ups with commercial charging stations for recharging mobile batteries, SLA agreements",
+      "estimated_complexity": 55
+    },
+    {
+      "id": "task_33",
+      "description": "Vehicle modification execution: battery mounting, electrical wiring, safety installations, branding, RTO compliance check",
+      "estimated_complexity": 65
+    },
+    {
+      "id": "task_34",
+      "description": "Maintenance workflow setup: preventive maintenance schedule, breakdown protocols, vendor tie-ups (mechanics, electricians), spare parts inventory",
+      "estimated_complexity": 50
+    },
+    {
+      "id": "task_35",
+      "description": "Driver recruitment process: job description, screening criteria, background verification, onboarding checklist, contract templates",
+      "estimated_complexity": 45
+    },
+    {
+      "id": "task_36",
+      "description": "Training program development: battery safety, customer service, app usage, emergency protocols, electrical hazards awareness",
+      "estimated_complexity": 55
+    },
+    {
+      "id": "task_37",
+      "description": "Safety protocols document: fire safety, electrical safety, first aid, incident reporting, emergency contact tree, insurance claim process",
+      "estimated_complexity": 60
+    },
+    {
+      "id": "task_38",
+      "description": "Brand identity creation: company name, logo design, color palette, brand voice, positioning statement, value proposition",
+      "estimated_complexity": 50
+    },
+    {
+      "id": "task_39",
+      "description": "Website development: landing page, service explanation, pricing page, booking widget, blog, contact forms, SEO optimization",
+      "estimated_complexity": 65
+    },
+    {
+      "id": "task_40",
+      "description": "Marketing materials: brochures, vehicle branding designs, social media templates, explainer video script, pitch deck",
+      "estimated_complexity": 55
+    },
+    {
+      "id": "task_41",
+      "description": "Customer acquisition strategy: digital marketing plan (Google Ads, Facebook, Instagram), referral program, partnership channels, content marketing",
+      "estimated_complexity": 60
+    },
+    {
+      "id": "task_42",
+      "description": "Apartment complex partnership development: identify target societies, pitch deck for RWAs, MOU templates, commission structure for referrals",
+      "estimated_complexity": 65
+    },
+    {
+      "id": "task_43",
+      "description": "Pilot program planning: select 2-3 localities, define success metrics (bookings, revenue, NPS), feedback collection mechanism, iteration budget",
+      "estimated_complexity": 60
+    },
+    {
+      "id": "task_44",
+      "description": "Operational workflow documentation: booking to fulfillment flow, driver assignment logic, payment reconciliation, customer support escalation",
+      "estimated_complexity": 50
+    },
+    {
+      "id": "task_45",
+      "description": "Customer support setup: helpdesk software (Freshdesk/Zendesk), support team hiring, FAQ creation, chatbot integration, SLA definition",
+      "estimated_complexity": 55
+    },
+    {
+      "id": "task_46",
+      "description": "Analytics and reporting setup: KPI dashboard (bookings, revenue, CAC, LTV), operational metrics (utilization rate, downtime), financial reports",
+      "estimated_complexity": 60
+    },
+    {
+      "id": "task_47",
+      "description": "Quality assurance and testing: end-to-end app testing, load testing, security audit, penetration testing, UAT with beta users",
+      "estimated_complexity": 70
+    },
+    {
+      "id": "task_48",
+      "description": "Pilot launch execution: soft launch announcement, onboard first 50 customers, driver deployment, real-time monitoring, issue resolution",
+      "estimated_complexity": 75
+    },
+    {
+      "id": "task_49",
+      "description": "Feedback collection and analysis: NPS surveys, app store reviews monitoring, driver feedback sessions, operational bottleneck identification",
+      "estimated_complexity": 50
+    },
+    {
+      "id": "task_50",
+      "description": "Post-pilot iteration: bug fixes, UX improvements, pricing adjustments, operational process refinements based on pilot learnings",
+      "estimated_complexity": 65
+    },
+    {
+      "id": "task_51",
+      "description": "Scale planning: expansion to new geographies, fleet expansion roadmap, hiring plan, funding requirements for scale, partnership scale-up",
+      "estimated_complexity": 70
+    },
+    {
+      "id": "task_52",
+      "description": "Compliance documentation: maintain regulatory filings, tax compliance, labor law compliance, environmental compliance reporting",
+      "estimated_complexity": 55
+    },
+    {
+      "id": "task_53",
+      "description": "Investor relations preparation: pitch deck finalization, financial projections, due diligence prep, term sheet negotiation preparation",
+      "estimated_complexity": 65
+    }
+  ],
+  "edges": [
+    {"from": "task_1", "to": "task_0", "strength": "weak"},
+    {"from": "task_5", "to": "task_0", "strength": "strong"},
+    {"from": "task_5", "to": "task_1", "strength": "weak"},
+    {"from": "task_5", "to": "task_3", "strength": "strong"},
+    {"from": "task_5", "to": "task_4", "strength": "strong"},
+    {"from": "task_6", "to": "task_2", "strength": "strong"},
+    {"from": "task_6", "to": "task_3", "strength": "strong"},
+    {"from": "task_6", "to": "task_4", "strength": "weak"},
+    {"from": "task_7", "to": "task_5", "strength": "strong"},
+    {"from": "task_8", "to": "task_7", "strength": "strong"},
+    {"from": "task_9", "to": "task_8", "strength": "strong"},
+    {"from": "task_10", "to": "task_2", "strength": "strong"},
+    {"from": "task_10", "to": "task_6", "strength": "weak"},
+    {"from": "task_11", "to": "task_2", "strength": "strong"},
+    {"from": "task_11", "to": "task_8", "strength": "strong"},
+    {"from": "task_12", "to": "task_5", "strength": "strong"},
+    {"from": "task_12", "to": "task_10", "strength": "weak"},
+    {"from": "task_12", "to": "task_30", "strength": "weak"},
+    {"from": "task_12", "to": "task_31", "strength": "weak"},
+    {"from": "task_13", "to": "task_0", "strength": "strong"},
+    {"from": "task_13", "to": "task_1", "strength": "strong"},
+    {"from": "task_13", "to": "task_5", "strength": "strong"},
+    {"from": "task_14", "to": "task_5", "strength": "weak"},
+    {"from": "task_15", "to": "task_14", "strength": "strong"},
+    {"from": "task_16", "to": "task_14", "strength": "strong"},
+    {"from": "task_16", "to": "task_15", "strength": "strong"},
+    {"from": "task_17", "to": "task_0", "strength": "weak"},
+    {"from": "task_17", "to": "task_14", "strength": "weak"},
+    {"from": "task_18", "to": "task_14", "strength": "weak"},
+    {"from": "task_19", "to": "task_14", "strength": "weak"},
+    {"from": "task_20", "to": "task_3", "strength": "strong"},
+    {"from": "task_20", "to": "task_14", "strength": "strong"},
+    {"from": "task_21", "to": "task_16", "strength": "strong"},
+    {"from": "task_21", "to": "task_15", "strength": "strong"},
+    {"from": "task_22", "to": "task_17", "strength": "strong"},
+    {"from": "task_22", "to": "task_21", "strength": "strong"},
+    {"from": "task_23", "to": "task_18", "strength": "strong"},
+    {"from": "task_23", "to": "task_21", "strength": "strong"},
+    {"from": "task_24", "to": "task_19", "strength": "strong"},
+    {"from": "task_24", "to": "task_21", "strength": "strong"},
+    {"from": "task_25", "to": "task_21", "strength": "strong"},
+    {"from": "task_25", "to": "task_13", "strength": "weak"},
+    {"from": "task_26", "to": "task_21", "strength": "strong"},
+    {"from": "task_26", "to": "task_13", "strength": "weak"},
+    {"from": "task_27", "to": "task_21", "strength": "strong"},
+    {"from": "task_28", "to": "task_20", "strength": "strong"},
+    {"from": "task_28", "to": "task_21", "strength": "strong"},
+    {"from": "task_29", "to": "task_21", "strength": "strong"},
+    {"from": "task_30", "to": "task_4", "strength": "strong"},
+    {"from": "task_30", "to": "task_12", "strength": "weak"},
+    {"from": "task_31", "to": "task_3", "strength": "strong"},
+    {"from": "task_31", "to": "task_12", "strength": "weak"},
+    {"from": "task_32", "to": "task_0", "strength": "weak"},
+    {"from": "task_33", "to": "task_30", "strength": "strong"},
+    {"from": "task_33", "to": "task_31", "strength": "strong"},
+    {"from": "task_33", "to": "task_20", "strength": "weak"},
+    {"from": "task_34", "to": "task_33", "strength": "weak"},
+    {"from": "task_35", "to": "task_8", "strength": "strong"},
+    {"from": "task_36", "to": "task_35", "strength": "strong"},
+    {"from": "task_36", "to": "task_37", "strength": "strong"},
+    {"from": "task_37", "to": "task_6", "strength": "strong"},
+    {"from": "task_37", "to": "task_10", "strength": "weak"},
+    {"from": "task_38", "to": "task_5", "strength": "weak"},
+    {"from": "task_39", "to": "task_38", "strength": "strong"},
+    {"from": "task_39", "to": "task_13", "strength": "weak"},
+    {"from": "task_40", "to": "task_38", "strength": "strong"},
+    {"from": "task_41", "to": "task_0", "strength": "strong"},
+    {"from": "task_41", "to": "task_38", "strength": "strong"},
+    {"from": "task_42", "to": "task_0", "strength": "strong"},
+    {"from": "task_42", "to": "task_40", "strength": "weak"},
+    {"from": "task_43", "to": "task_13", "strength": "strong"},
+    {"from": "task_43", "to": "task_41", "strength": "weak"},
+    {"from": "task_44", "to": "task_26", "strength": "strong"},
+    {"from": "task_44", "to": "task_27", "strength": "weak"},
+    {"from": "task_45", "to": "task_8", "strength": "strong"},
+    {"from": "task_45", "to": "task_44", "strength": "weak"},
+    {"from": "task_46", "to": "task_24", "strength": "strong"},
+    {"from": "task_46", "to": "task_21", "strength": "strong"},
+    {"from": "task_47", "to": "task_22", "strength": "strong"},
+    {"from": "task_47", "to": "task_23", "strength": "strong"},
+    {"from": "task_47", "to": "task_24", "strength": "strong"},
+    {"from": "task_47", "to": "task_21", "strength": "strong"},
+    {"from": "task_48", "to": "task_47", "strength": "strong"},
+    {"from": "task_48", "to": "task_33", "strength": "strong"},
+    {"from": "task_48", "to": "task_36", "strength": "strong"},
+    {"from": "task_48", "to": "task_39", "strength": "strong"},
+    {"from": "task_48", "to": "task_43", "strength": "strong"},
+    {"from": "task_48", "to": "task_45", "strength": "strong"},
+    {"from": "task_48", "to": "task_11", "strength": "strong"},
+    {"from": "task_48", "to": "task_10", "strength": "strong"},
+    {"from": "task_49", "to": "task_48", "strength": "strong"},
+    {"from": "task_50", "to": "task_49", "strength": "strong"},
+    {"from": "task_51", "to": "task_50", "strength": "strong"},
+    {"from": "task_51", "to": "task_12", "strength": "weak"},
+    {"from": "task_52", "to": "task_11", "strength": "strong"},
+    {"from": "task_52", "to": "task_9", "strength": "strong"},
+    {"from": "task_53", "to": "task_12", "strength": "strong"},
+    {"from": "task_53", "to": "task_49", "strength": "weak"},
+    {"from": "task_53", "to": "task_51", "strength": "weak"}
+  ]
+}

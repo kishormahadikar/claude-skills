@@ -1,0 +1,343 @@
+{
+  "clusters": [
+    {
+      "cluster_id": "cluster_0",
+      "node_count": 5,
+      "nodes": [
+        {
+          "id": "task_12",
+          "description": "Financial planning: 24-month cash flow projection, funding requirements, burn rate analysis, unit economics model",
+          "complexity": 70
+        },
+        {
+          "id": "task_51",
+          "description": "Scale planning: expansion to new geographies, fleet expansion roadmap, hiring plan, funding requirements for scale, partnership scale-up",
+          "complexity": 70
+        },
+        {
+          "id": "task_49",
+          "description": "Feedback collection and analysis: NPS surveys, app store reviews monitoring, driver feedback sessions, operational bottleneck identification",
+          "complexity": 50
+        },
+        {
+          "id": "task_53",
+          "description": "Investor relations preparation: pitch deck finalization, financial projections, due diligence prep, term sheet negotiation preparation",
+          "complexity": 65
+        },
+        {
+          "id": "task_50",
+          "description": "Post-pilot iteration: bug fixes, UX improvements, pricing adjustments, operational process refinements based on pilot learnings",
+          "complexity": 65
+        }
+      ],
+      "coupling_to_others": {
+        "cluster_1": 0.5,
+        "cluster_3": 0.2,
+        "cluster_4": 0.8
+      }
+    },
+    {
+      "cluster_id": "cluster_1",
+      "node_count": 13,
+      "nodes": [
+        {
+          "id": "task_7",
+          "description": "Company registration planning: entity type selection (Pvt Ltd, LLP), name registration, jurisdictional considerations",
+          "complexity": 40
+        },
+        {
+          "id": "task_48",
+          "description": "Pilot launch execution: soft launch announcement, onboard first 50 customers, driver deployment, real-time monitoring, issue resolution",
+          "complexity": 75
+        },
+        {
+          "id": "task_36",
+          "description": "Training program development: battery safety, customer service, app usage, emergency protocols, electrical hazards awareness",
+          "complexity": 55
+        },
+        {
+          "id": "task_8",
+          "description": "Legal structure setup: incorporation documents, board structure, equity distribution, shareholder agreement drafting",
+          "complexity": 65
+        },
+        {
+          "id": "task_10",
+          "description": "Insurance requirements mapping: commercial vehicle insurance, liability insurance, battery insurance, worker compensation, umbrella coverage",
+          "complexity": 50
+        },
+        {
+          "id": "task_2",
+          "description": "Regulatory research: EV charging licensing requirements, mobile battery transport regulations, commercial vehicle permits",
+          "complexity": 55
+        },
+        {
+          "id": "task_37",
+          "description": "Safety protocols document: fire safety, electrical safety, first aid, incident reporting, emergency contact tree, insurance claim process",
+          "complexity": 60
+        },
+        {
+          "id": "task_6",
+          "description": "Risk analysis document: technical risks (battery fire, vehicle breakdown), operational risks (demand fluctuation), regulatory risks, mitigation strategies",
+          "complexity": 55
+        },
+        {
+          "id": "task_52",
+          "description": "Compliance documentation: maintain regulatory filings, tax compliance, labor law compliance, environmental compliance reporting",
+          "complexity": 55
+        },
+        {
+          "id": "task_35",
+          "description": "Driver recruitment process: job description, screening criteria, background verification, onboarding checklist, contract templates",
+          "complexity": 45
+        },
+        {
+          "id": "task_9",
+          "description": "CA services setup: identify and onboard chartered accountant, setup accounting system (Tally/Zoho Books), tax registration (GST, TAN, PAN)",
+          "complexity": 45
+        },
+        {
+          "id": "task_11",
+          "description": "Licensing roadmap: RTO commercial permits, electrical contractor license, fire safety certificate, environmental clearances",
+          "complexity": 60
+        },
+        {
+          "id": "task_45",
+          "description": "Customer support setup: helpdesk software (Freshdesk/Zendesk), support team hiring, FAQ creation, chatbot integration, SLA definition",
+          "complexity": 55
+        }
+      ],
+      "coupling_to_others": {
+        "cluster_0": 0.5,
+        "cluster_2": 0.5,
+        "cluster_3": 0.6,
+        "cluster_4": 0.8
+      }
+    },
+    {
+      "cluster_id": "cluster_2",
+      "node_count": 17,
+      "nodes": [
+        {
+          "id": "task_15",
+          "description": "Database schema design: users, vehicles, batteries, bookings, transactions, driver assignments, maintenance logs, analytics",
+          "complexity": 60
+        },
+        {
+          "id": "task_22",
+          "description": "Customer mobile app development (iOS + Android): React Native/Flutter implementation, booking, tracking, payment integration",
+          "complexity": 85
+        },
+        {
+          "id": "task_17",
+          "description": "Customer mobile app UX/UI design: booking flow, real-time tracking, payment, history, push notifications, onboarding",
+          "complexity": 55
+        },
+        {
+          "id": "task_14",
+          "description": "System architecture design: microservices vs monolith, cloud provider selection (AWS/Azure/GCP), scalability planning, database selection",
+          "complexity": 65
+        },
+        {
+          "id": "task_44",
+          "description": "Operational workflow documentation: booking to fulfillment flow, driver assignment logic, payment reconciliation, customer support escalation",
+          "complexity": 50
+        },
+        {
+          "id": "task_21",
+          "description": "Backend API development: user authentication, booking management, payment processing, driver assignment algorithm, notification service",
+          "complexity": 80
+        },
+        {
+          "id": "task_16",
+          "description": "API architecture design: RESTful endpoints, authentication (JWT/OAuth2), rate limiting, versioning strategy, webhook design",
+          "complexity": 60
+        },
+        {
+          "id": "task_46",
+          "description": "Analytics and reporting setup: KPI dashboard (bookings, revenue, CAC, LTV), operational metrics (utilization rate, downtime), financial reports",
+          "complexity": 60
+        },
+        {
+          "id": "task_27",
+          "description": "Real-time tracking system: GPS integration, WebSocket/Firebase for live updates, geofencing, ETA calculation",
+          "complexity": 75
+        },
+        {
+          "id": "task_19",
+          "description": "Web platform design: admin dashboard, fleet management, analytics, customer management, financial reports, inventory tracking",
+          "complexity": 60
+        },
+        {
+          "id": "task_47",
+          "description": "Quality assurance and testing: end-to-end app testing, load testing, security audit, penetration testing, UAT with beta users",
+          "complexity": 70
+        },
+        {
+          "id": "task_23",
+          "description": "Driver mobile app development (iOS + Android): job queue, navigation integration (Google Maps), battery monitoring interface, earnings module",
+          "complexity": 80
+        },
+        {
+          "id": "task_24",
+          "description": "Web platform development: React/Next.js admin dashboard, real-time fleet tracking (maps), analytics charts, CRUD operations",
+          "complexity": 85
+        },
+        {
+          "id": "task_29",
+          "description": "Notification system: push notifications (Firebase), SMS (Twilio/MSG91), email (SendGrid), in-app notifications",
+          "complexity": 55
+        },
+        {
+          "id": "task_18",
+          "description": "Driver/operator mobile app UX/UI design: job acceptance, navigation, battery status monitoring, earnings tracking, shift management",
+          "complexity": 55
+        },
+        {
+          "id": "task_26",
+          "description": "Booking system implementation: real-time availability, scheduling algorithm, cancellation logic, surge pricing engine",
+          "complexity": 70
+        },
+        {
+          "id": "task_25",
+          "description": "Payment gateway integration: Razorpay/PayU/Stripe integration, wallet system, refund handling, invoice generation",
+          "complexity": 65
+        }
+      ],
+      "coupling_to_others": {
+        "cluster_1": 0.5,
+        "cluster_3": 0.8,
+        "cluster_4": 0.2
+      }
+    },
+    {
+      "cluster_id": "cluster_3",
+      "node_count": 8,
+      "nodes": [
+        {
+          "id": "task_31",
+          "description": "Battery procurement/leasing: supplier identification, capacity sizing (50-100 kWh per vehicle), leasing vs purchase analysis, warranty terms",
+          "complexity": 70
+        },
+        {
+          "id": "task_28",
+          "description": "IoT integration: BMS device connection, real-time battery data streaming, alert system for anomalies, telemetry dashboard",
+          "complexity": 80
+        },
+        {
+          "id": "task_4",
+          "description": "Vehicle selection analysis: Tempo/Tata Ace/Eeco load capacity, modification feasibility, cost comparison, maintenance considerations",
+          "complexity": 50
+        },
+        {
+          "id": "task_20",
+          "description": "Battery Management System (BMS) integration planning: IoT device selection, real-time monitoring, SOC/SOH tracking, safety cutoffs",
+          "complexity": 75
+        },
+        {
+          "id": "task_30",
+          "description": "Vehicle procurement plan: sourcing 5-10 vehicles, modification specifications, vendor identification, financing options",
+          "complexity": 60
+        },
+        {
+          "id": "task_3",
+          "description": "Battery technology assessment: capacity requirements, charging speed, battery types (LFP vs NMC), cost analysis, lifecycle",
+          "complexity": 65
+        },
+        {
+          "id": "task_34",
+          "description": "Maintenance workflow setup: preventive maintenance schedule, breakdown protocols, vendor tie-ups (mechanics, electricians), spare parts inventory",
+          "complexity": 50
+        },
+        {
+          "id": "task_33",
+          "description": "Vehicle modification execution: battery mounting, electrical wiring, safety installations, branding, RTO compliance check",
+          "complexity": 65
+        }
+      ],
+      "coupling_to_others": {
+        "cluster_0": 0.2,
+        "cluster_1": 0.6,
+        "cluster_2": 0.8,
+        "cluster_4": 0.8
+      }
+    },
+    {
+      "cluster_id": "cluster_4",
+      "node_count": 11,
+      "nodes": [
+        {
+          "id": "task_42",
+          "description": "Apartment complex partnership development: identify target societies, pitch deck for RWAs, MOU templates, commission structure for referrals",
+          "complexity": 65
+        },
+        {
+          "id": "task_43",
+          "description": "Pilot program planning: select 2-3 localities, define success metrics (bookings, revenue, NPS), feedback collection mechanism, iteration budget",
+          "complexity": 60
+        },
+        {
+          "id": "task_32",
+          "description": "Charging infrastructure partnerships: tie-ups with commercial charging stations for recharging mobile batteries, SLA agreements",
+          "complexity": 55
+        },
+        {
+          "id": "task_5",
+          "description": "Business model validation: unit economics, revenue streams (per-kWh, subscription, surge pricing), break-even analysis",
+          "complexity": 60
+        },
+        {
+          "id": "task_0",
+          "description": "Market research: EV ownership demographics, apartment charging pain points, willingness to pay, target geography identification",
+          "complexity": 45
+        },
+        {
+          "id": "task_13",
+          "description": "Pricing strategy: per-kWh pricing tiers, subscription models, dynamic pricing for demand/location, competitor price comparison",
+          "complexity": 55
+        },
+        {
+          "id": "task_40",
+          "description": "Marketing materials: brochures, vehicle branding designs, social media templates, explainer video script, pitch deck",
+          "complexity": 55
+        },
+        {
+          "id": "task_1",
+          "description": "Competitive analysis: existing mobile charging services, traditional charging infrastructure, pricing benchmarks",
+          "complexity": 35
+        },
+        {
+          "id": "task_39",
+          "description": "Website development: landing page, service explanation, pricing page, booking widget, blog, contact forms, SEO optimization",
+          "complexity": 65
+        },
+        {
+          "id": "task_38",
+          "description": "Brand identity creation: company name, logo design, color palette, brand voice, positioning statement, value proposition",
+          "complexity": 50
+        },
+        {
+          "id": "task_41",
+          "description": "Customer acquisition strategy: digital marketing plan (Google Ads, Facebook, Instagram), referral program, partnership channels, content marketing",
+          "complexity": 60
+        }
+      ],
+      "coupling_to_others": {
+        "cluster_0": 0.8,
+        "cluster_1": 0.8,
+        "cluster_2": 0.2,
+        "cluster_3": 0.8
+      }
+    }
+  ],
+  "modularity": 0.569,
+  "method": "louvain",
+  "statistics": {
+    "num_clusters": 5,
+    "avg_coupling": 0.58,
+    "max_coupling": 0.8
+  },
+  "topology_recommendation": {
+    "initial_structure": "adaptive",
+    "reason": "Medium coupling - start flat, adapt at runtime"
+  }
+}
